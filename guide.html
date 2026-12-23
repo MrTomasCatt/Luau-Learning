@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>MrTomasCatt's Luau Walkthrough</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Mono&display=swap" rel="stylesheet">
+
+    <!-- Highlight.js theme -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/default.min.css">
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .colored {
+        color: rgb(0, 0, 128);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 20px;
+        margin: 10px;
+        text-align: center;
+      }
+
+      .navigation {
+        font-size: 18px;
+        margin: 20px;
+      }
+
+      .navigation a:hover {
+    text-decoration: underline;
+}
+
+/* Space above navigation targets */
+#introduction,
+#first-script,
+#variables {
+    scroll-margin-top: 90px;
+}
+
+.highlight {
+    animation: fadeHighlight 2s ease-out;
+}
+
+      @keyframes fadeHighlight {
+        from {
+          background-color: rgb(135, 135, 176);
+        }
+        to {
+          background-color: transparent;
+        }
+      }
+
+      .reference {
+        font-size: 10px;
+      }
+
+      .title {
+        font-size: 25px;
+      }
+
+      .offset {
+        margin: 25px;
+        font-size: 20px;
+      }
+
+      .codeblock {
+        font-family: 'Fira Mono';
+        font-size: 20px;
+        text-align: left;
+        border-style: solid;
+        border-color: rgb(180, 180, 180);
+        padding: 10px;
+        margin: 25px;
+        background-color: rgb(245, 245, 245);
+        overflow-x: auto;
+        white-space: pre-wrap;
+      }
+
+      /* Highlight.js colors */
+
+      .hljs {
+        background-color: transparent;
+        color: black;
+      }
+
+      .hljs-keyword {
+        color: blue;
+      }
+
+      .hljs-number {
+        color: darkorange;
+      }
+
+      .hljs-literal {
+        color: darkgreen;
+      }
+
+      .hljs-string {
+        color: brown;
+      }
+
+      .hljs-comment {
+        color: green;
+      }
+
+      .hljs-built_in {
+        color: darkcyan;
+      }
+
+      .hljs-title {
+        color: darkblue;
+      }
+
+      .hljs-operator {
+        color: black;
+      }
+	  
+	  .red {
+		color: red;
+	  }
+    </style>
+  </head>
+
+  <body style="width: 90%; height: 100%; margin: 16px auto; border-style: dashed; border-color: rgb(200, 200, 200);">
+
+    <div style="text-align: center; margin: 10px 25px;">
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Lua-Logo.svg/960px-Lua-Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20150107024942" width="200" height="200">
+    </div>
+
+    <h1 class="colored" style="font-size: 40px">Luau Walkthrough</h1>
+
+    <div class="colored navigation">
+      <a href="#introduction">Introduction</a>
+      •
+      <a href="#first-script">Start</a>
+      •
+      <a href="#variables">Variables</a>
+	  •
+      <a href="#properties">Properties</a>
+	  •
+      <a href="#enums">Enums</a>
+	  •
+      <a href="#loops">Loops</a>
+	  •
+      <a href="#functions">Functions</a>
+	  •
+      <a href="#enums">Events</a>
+    </div>
+
+    <div>
+      <p id="introduction" class="colored title">--• First of all, What is Luau? •--</p>
+
+      <p class="colored offset">
+        Luau is a programming language used to create scripts in Roblox.
+        It is derived from Lua 5.1 and was developed by Roblox to provide
+        better performance, safety and additional features.
+        <br><br>
+        With Luau, developers can create game mechanics, control objects,
+        manage players, handle events and much more inside Roblox Studio.
+      </p>
+    </div>
+
+    <div>
+      <p class="colored title">--• What will this walkthrough teach? •--</p>
+
+      <p class="colored offset">
+        This walkthrough will teach you the basics of Luau, including
+        variables, properties, Enums, loops, functions, events and more.
+        <br><br>
+        By the end, you should have a basic understanding of how scripts
+        work and how to use them in Roblox Studio.
+      </p>
+    </div>
+
+    <p class="colored title">===========================================================================</p>
+
+    <h1 id="first-script" class="colored" style="font-size: 30px">Getting into Luau</h1>
+
+    <p class="colored offset">
+      Let's start with something simple.
+      First, create a <a href="https://create.roblox.com/docs/reference/engine/classes/Script">Script</a>
+      inside ServerScriptService.
+      <br>
+      Let's create a Part and put it in the Workspace.
+    </p>
+
+    <pre class="codeblock"><code class="language-luau">local Part = Instance.new("Part")
+Part.Parent = game.Workspace</code></pre>
+
+    <p class="colored offset">
+      Now click Play. You should see a new Part appear in the middle
+      of the map.
+      <br><br>
+
+      <strong>Explanation:</strong>
+      <br><br>
+      Instance.new() is a function that creates a new object.
+      Its first argument determines the type of object to create.
+      You can also provide a second argument to set its parent immediately.
+      <br><br>
+
+      In this example, we use local to create a variable named Part.
+      Variables store values that we can use later in our scripts.
+      Here, Part stores a reference to the object we created.
+    </p>
+
+    <p class="colored offset">Alternate code:</p>
+
+    <pre class="codeblock"><code class="language-luau">-- Create a Part and put it in Workspace.
+local Part = Instance.new("Part", game.Workspace)</code></pre>
+
+    <p class="colored offset">
+      Now that we understand how to create Parts, let's try changing
+      their properties.
+    </p>
+
+    <pre class="codeblock"><code class="language-luau">local Part = Instance.new("Part")
+Part.Parent = game.Workspace
+
+-- Change the Part's color.
+Part.Color = Color3.new(1, 0, 0)</code></pre>
+
+    <p class="colored offset">
+      <strong>Explanation:</strong>
+      <br><br>
+      Properties are values that control an object's appearance
+      and behavior.
+      <br><br>
+
+      For example, Part.Color changes the color of a Part.
+      <br><br>
+
+      Roblox has two common ways to set a Part's color:
+      BrickColor and Color3.
+      <br><br>
+
+      BrickColor uses a predefined selection of colors.
+      You can create one using BrickColor.new() and a color name.
+      <a href="https://roblox.fandom.com/wiki/BrickColor#List_of_BrickColors">See the color list here.</a>
+      <br><br>
+
+      Color3 allows you to use RGB colors.
+      Color3.new() accepts values between 0 and 1, while
+      Color3.fromRGB() accepts values between 0 and 255.
+    </p>
+
+    <p class="colored offset">For example, both of these create red:</p>
+
+    <pre class="codeblock"><code class="language-luau">Part.Color = Color3.new(1, 0, 0)
+
+Part.Color = Color3.fromRGB(255, 0, 0)</code></pre>
+
+    <h1 id="variables" class="colored" style="font-size: 30px">Variables</h1>
+
+    <p class="colored offset">
+      As we already explained, variables store values that we can use later
+      in our scripts. Variables are very powerful and are a must-have in Luau
+      coding. The amount of things that variables can store is huge.
+      <br><br>
+      Using local makes a variable accessible only within the scope where
+      it was declared. When declared at the top level of a script, it is
+      generally only accessible within that script.
+      <br><br>
+      This code shows some of the things variables can store:
+    </p>
+
+    <pre class="codeblock"><code class="language-luau">local number = 1
+local text = "I'm a string!"
+local boolean = true
+local myTable = {1, 2, 3}
+
+local array = {
+    [1] = {3, 2, 1},
+    [2] = {1, 2, 3}
+}
+
+local instance = Instance.new("Part")
+local color = Color3.new(1, 1, 1)
+
+local function aFunction()
+    print("This came from a function!")
+end</code></pre>
+      <p class="colored offset">
+  Unlike some other programming languages, Luau does not use
+  const as a replacement for local. Variables declared with
+  local can generally be reassigned, but const <span class="red">can't</span>.
+    </p>
+	
+    <h1 id="properties" class="colored" style="font-size: 30px">Properties</h1>
+
+    <p class="colored offset">
+      Properties are values that belong to an object and determine how
+      it looks or behaves.
+      <br><br>
+      Every Instance has different properties depending on its class.
+      For example, a Part has properties such as Size, Position,
+      Anchored, Transparency and CanCollide.
+      <br><br>
+      Let's create a Part and change some of its properties:
+    </p>
+
+    <pre class="codeblock"><code class="language-luau">local Part = Instance.new("Part")
+Part.Parent = game.Workspace
+
+Part.Size = Vector3.new(5, 2, 5)
+Part.Position = Vector3.new(0, 5, 0)
+
+Part.Anchored = true
+Part.CanCollide = false
+Part.Transparency = 0.5</code></pre>
+
+    <p class="colored offset">
+      <strong>Explanation:</strong>
+      <br><br>
+      Size determines the dimensions of an object. It uses Vector3,
+      which contains three values: X, Y and Z.
+      <br><br>
+      Position determines where an object is located in the world.
+      It also uses Vector3.
+      <br><br>
+      Anchored determines whether an object is affected by physics.
+      <br><br>
+      CanCollide determines whether other objects can physically
+      collide with it.
+      <br><br>
+      Transparency determines how transparent an object is.
+      Its value ranges from 0 (completely visible) to 1 (invisible).
+    </p>
+
+    <p class="colored offset">
+      You can also read properties and store their values in variables:
+    </p>
+
+    <pre class="codeblock"><code class="language-luau">local Part = workspace.Part
+
+local PartSize = Part.Size
+local PartPosition = Part.Position
+
+print(PartSize)
+print(PartPosition)</code></pre>
+
+    <p class="colored offset">
+      This can be useful when you need to check an object's properties
+      before performing an action.
+    </p>
+
+    <h1 id="enums" class="colored" style="font-size: 30px">Enums</h1>
+
+    <p class="colored offset">
+      Enums (Enumerations) are predefined lists of values provided
+      by Roblox.
+      <br><br>
+      They are useful when a property expects one value from a
+      specific selection.
+      <br><br>
+      For example, Part.Material accepts values from Enum.Material.
+      Let's try changing a Part's material:
+    </p>
+
+    <pre class="codeblock"><code class="language-luau">local Part = Instance.new("Part")
+Part.Parent = workspace
+
+Part.Material = Enum.Material.Neon</code></pre>
+
+    <p class="colored offset">
+      Enum.Material contains different materials such as Plastic,
+      Wood, Metal, Glass, Neon and many more.
+      <br><br>
+      Another example is Enum.PartType, which can be used to
+      determine the shape of a Part:
+    </p>
+
+    <pre class="codeblock"><code class="language-luau">local Part = Instance.new("Part")
+Part.Parent = workspace
+
+Part.Shape = Enum.PartType.Ball</code></pre>
+
+    <p class="colored offset">
+      Enums are also used in many other Roblox systems, including
+      keyboard input, player movement, animations and GUI objects.
+      <br><br>
+      You can explore the available enums using Roblox Studio's
+      autocomplete or the Roblox documentation.
+    </p>
+
+    <h1 id="loops" class="colored" style="font-size: 30px">Loops</h1>
+
+    <p class="colored offset">
+      Loops allow you to repeat a section of code multiple times.
+      They are useful when you want to perform the same action
+      without writing the same code repeatedly.
+      <br><br>
+      Luau has different types of loops. Let's start with a numeric
+      for loop:
+    </p>
+
+    <pre class="codeblock"><code class="language-luau">for i = 1, 5 do
+    print(i)
+end</code></pre>
+
+    <p class="colored offset">
+      This loop starts at 1 and repeats until it reaches 5.
+      The variable i stores the current iteration number.
+      <br><br>
+      You can also specify how much the number increases each time:
+    </p>
+
+    <pre class="codeblock"><code class="language-luau">for i = 0, 10, 2 do
+    print(i)
+end</code></pre>
+
+    <p class="colored offset">
+      This prints 0, 2, 4, 6, 8 and 10.
+      <br><br>
+      Another useful loop is while. It repeats as long as its
+      condition is true:
+    </p>
+
+    <pre class="codeblock"><code class="language-luau">local Number = 1
+
+while Number <= 5 do
+    print(Number)
+    Number += 1
+end</code></pre>
+
+    <p class="colored offset">
+      In this example, the loop continues while Number is less
+      than or equal to 5.
+      <br><br>
+      Be careful with while loops. If the condition never becomes
+      false, the loop can run indefinitely.
+      <br><br>
+      You can use task.wait() to pause a loop between iterations:
+    </p>
+
+    <pre class="codeblock"><code class="language-luau">while true do
+    print("Hello!")
+
+    task.wait(1)
+end</code></pre>
+
+    <p class="colored offset">
+      This prints Hello! every second.
+      <br><br>
+      Luau also has pairs() and ipairs(), which are commonly
+      used to iterate through tables:
+    </p>
+
+    <pre class="codeblock"><code class="language-luau">local Numbers = {10, 20, 30}
+
+for Index, Value in ipairs(Numbers) do
+    print(Index, Value)
+end</code></pre>
+
+    <p class="colored offset">
+      ipairs() iterates through consecutive numerical indices.
+      pairs() can be used to iterate through all key-value pairs
+      in a table.
+    </p>
+
+    <pre class="codeblock"><code class="language-luau">local PlayerData = {
+    Coins = 100,
+    Level = 5,
+    Experience = 250
+}
+
+for Key, Value in pairs(PlayerData) do
+    print(Key, Value)
+end</code></pre>
+
+    <h1 id="functions" class="colored" style="font-size: 30px">Functions</h1>
+
+    <p class="colored offset">
+      Functions are reusable blocks of code that perform a specific
+      task.
+      <br><br>
+      Instead of writing the same instructions multiple times,
+      you can put them inside a function and call it whenever
+      you need it.
+      <br><br>
+      Let's create a simple function:
+    </p>
+
+    <pre class="codeblock"><code class="language-luau">local function SayHello()
+    print("Hello, World!")
+end
+
+SayHello()</code></pre>
+
+    <p class="colored offset">
+      The local function declaration creates a function named
+      SayHello.
+      <br><br>
+      Writing SayHello() calls the function, executing the code
+      inside it.
+      <br><br>
+      Functions can also receive arguments. These allow you to
+      pass values into them:
+    </p>
+
+    <pre class="codeblock"><code class="language-luau">local function SayHello(Name)
+    print("Hello, " .. Name .. "!")
+end
+
+SayHello("Player")</code></pre>
+
+    <p class="colored offset">
+      In this example, Name is a parameter. When we call the
+      function, we pass "Player" as its argument.
+      <br><br>
+      Functions can also return values using return:
+    </p>
+
+    <pre class="codeblock"><code class="language-luau">local function Add(Number1, Number2)
+    return Number1 + Number2
+end
+
+local Result = Add(10, 5)
+
+print(Result)</code></pre>
+
+    <p class="colored offset">
+      return sends a value back to wherever the function was called.
+      In this example, Result stores the returned value.
+      <br><br>
+      Functions are especially useful in Roblox when creating
+      systems such as shops, combat, player statistics and more.
+    </p>
+
+    <h1 id="events" class="colored" style="font-size: 30px">Events</h1>
+
+    <p class="colored offset">
+      Events allow your scripts to react to things happening
+      in the game.
+      <br><br>
+      Roblox has many events, such as when a player joins,
+      an object is touched or a button is clicked.
+      <br><br>
+      Events are commonly connected using :Connect().
+      Let's create a Part that prints a message whenever
+      something touches it:
+    </p>
+
+    <pre class="codeblock"><code class="language-luau">local Part = Instance.new("Part")
+Part.Parent = workspace
+
+Part.Touched:Connect(function(Hit)
+    print("Something touched the Part!")
+end)</code></pre>
+
+    <p class="colored offset">
+      <strong>Explanation:</strong>
+      <br><br>
+      Touched is an event that fires whenever another object
+      touches the Part.
+      <br><br>
+      :Connect() connects a function to that event.
+      Whenever the event fires, the connected function executes.
+      <br><br>
+      Hit is an argument provided by the event. It represents
+      the BasePart that touched our Part.
+      <br><br>
+      Events can also be used to detect when players join the game:
+    </p>
+
+    <pre class="codeblock"><code class="language-luau">local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(Player)
+    print(Player.Name .. " joined the game!")
+end)</code></pre>
+
+    <p class="colored offset">
+      PlayerAdded fires whenever a new player joins the server.
+      The Player argument contains the player who joined.
+      <br><br>
+      Events are an important part of Roblox scripting because
+      they allow your game to respond to player actions and
+      changes in the environment.
+    </p>
+
+    <p class="colored title">. ° What's next? ° .</p>
+
+    <p class="colored offset">
+      You now know some of the most important basics of Luau.
+      <br><br>
+      There are still many other things to learn, including
+      tables, conditional statements, modules, services,
+      RemoteEvents and more.
+      <br><br>
+      The best way to improve is to experiment with these
+      concepts and create your own scripts in Roblox Studio.
+    </p>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/highlight.min.js"></script>
+
+    <script src="https://unpkg.com/highlightjs-luau/dist/luau.min.js"></script>
+
+    <script>
+      hljs.highlightAll();
+    </script>
+
+    <script>
+      document.querySelectorAll(".navigation a").forEach(link => {
+        link.addEventListener("click", function() {
+          const target = document.querySelector(this.getAttribute("href"));
+
+          if (!target) return;
+
+          target.classList.remove("highlight");
+
+          void target.offsetWidth;
+
+          target.classList.add("highlight");
+        });
+      });
+    </script>
+
+  </body>
+</html>
