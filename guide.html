@@ -22,11 +22,19 @@
       }
 
       .navigation {
-        font-size: 18px;
-        margin: 20px;
-      }
+	  color: rgb(0, 0, 128);
+    font-size: 18px;
+    margin: 20px;
+}
 
-      .navigation a:hover {
+.navigation a {
+    text-decoration: none;
+}
+
+.navigation a:hover {
+    margin: -3px;
+    padding: 3px;
+    border-radius: 4px;
     text-decoration: underline;
 }
 
@@ -57,6 +65,11 @@
       .title {
         font-size: 25px;
       }
+	  
+	  .exercise {
+        font-size: 22px;
+		text-decoration: underline;
+      }
 
       .offset {
         margin: 25px;
@@ -75,8 +88,6 @@
         overflow-x: auto;
         white-space: pre-wrap;
       }
-
-      /* Highlight.js colors */
 
       .hljs {
         background-color: transparent;
@@ -144,7 +155,9 @@
 	  •
       <a href="#functions">Functions</a>
 	  •
-      <a href="#enums">Events</a>
+      <a href="#events">Events</a>
+	  •
+      <a href="#exercises">Exercises</a>
     </div>
 
     <div>
@@ -167,8 +180,8 @@
         This walkthrough will teach you the basics of Luau, including
         variables, properties, Enums, loops, functions, events and more.
         <br><br>
-        By the end, you should have a basic understanding of how scripts
-        work and how to use them in Roblox Studio.
+		The examples that are given in each section can be pasted into Roblox Studio scripts to test them. At the end, there will be exercises to test what you've learned. You 
+		can always go back to learn what you didn't understand.
       </p>
     </div>
 
@@ -578,30 +591,86 @@ end)</code></pre>
       changes in the environment.
     </p>
 
-    <p class="colored title">Your first challenge</p>
-
-    <p class="colored offset">
-      Create a Script inside ServerScriptService that prints a player's
-      name whenever they join the game.
-      <br><br>
-      Use the Players service and its PlayerAdded event from this section.
-      Test your script in Roblox Studio and check the Output window.
-    </p>
-
-    <p class="colored title">. ° What's next? ° .</p>
+    <p id="exercises" class="colored title">Exercises</p>
 
     <p class="colored offset">
       You now know some of the most important basics of Luau.
-      <br><br>
-      There are still many other things to learn, including
-      tables, conditional statements, modules, services,
-      RemoteEvents and more.
-      <br><br>
-      The best way to improve is to experiment with these
-      concepts and create your own scripts in Roblox Studio.
+      <br>
+	  As said in the beginning, this whole section will contain exercises that you, yes you will try to complete.
+    </p>
+	
+	<p class="colored exercise">
+      #1 - Messing with parts
+    </p>
+	<p class="colored offset">
+      For this exercise, i want you to: Make a script where you create a Part, put it in workspace, change its color to red with Color3.fromRGB() and make its size 2x2x2 using Vector3.new().
+    </p>
+	
+	<p class="colored exercise">
+      #2 - Addition
+    </p>
+	<p class="colored offset">
+      For this exercise, i want you to: Make a script with 4 variables with the values:
+	  <br>
+	  <span class="hljs-number">5, 10, 4, 8</span>
+	  <br>
+	  Make a new variable that adds them together (Example of adding variables together: x + y) and prints the new variable.
+    </p>
+	
+	<p class="colored exercise">
+      #3 - Infinite loop
+    </p>
+	<p class="colored offset">
+		For this exercise, i want you to: Make a script with a variable with value:
+		<br>
+		<span class="hljs-number">10</span>
+		<br>And an infinite loop, where every 1 second the variable's value gets multiplied by 2 (Example of multiplication: x * y) and gets printed.
+    </p>
+	
+	<p class="colored exercise">
+      #4 - Countdown
+    </p>
+	<p class="colored offset">
+		For this exercise, i want you to: Use a numeric <span style="text-decoration:underline">for</span> loop to count backwards from <span class="hljs-number">10</span> to <span class="hljs-number">1</span> 
+		(Hint: use a negative step like for i = <span class="hljs-number">10</span>, <span class="hljs-number">1</span>, <span class="hljs-number">-1</span> do).
+		Print each number, wait <span class="hljs-number">1</span> second using task.wait(<span class="hljs-number">1</span>), and print "Liftoff!" after the loop finishes.
+    </p>
+	
+		<p class="colored exercise">
+      #5 - Player Stats
+    </p>
+	<p class="colored offset">
+		For this exercise, i want you to: Create a table called Stats with three keys: Health (<span class="hljs-number">100</span>), Speed (<span class="hljs-number">16</span>), and Coins (<span class="hljs-number">50</span>).
+		Use a <span style="text-decoration:underline">for</span> loop with pairs() to print every stat name alongside its value.
     </p>
 
+	<p class="colored exercise">
+      #6 - Coin Multiplier
+    </p>
+	<p class="colored offset">
+		For this exercise, i want you to: Create a function called CalculateBonus that accepts two parameters: Coins and Multiplier.
+		Inside the function, use return to give back the two values multiplied together.
+		Call the function with any two numbers, store the result in a variable, and print it.
+    </p>
 
+	<p class="colored exercise">
+      #7 - Server Greeter
+    </p>
+	<p class="colored offset">
+		For this exercise, i want you to: Get the Players service using game:GetService("Players") and connect a function to PlayerAdded.
+		Whenever a player joins, print a custom welcome message using Player.Name (Example: "Welcome, " .. Player.Name .. "!").
+    </p>
+
+	<p class="colored exercise">
+      #8 - Welcome Combo
+    </p>
+	<p class="colored offset">
+		For this exercise, i want you to: Combine functions, loops, and events!
+		Create a function called StartCountdown that uses a <span style="text-decoration:underline">for</span> loop to print <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, and <span class="hljs-number">3</span> (with task.wait(<span class="hljs-number">1</span>) between each number).
+		Then, use Players.PlayerAdded so that whenever a player joins, it prints their name and calls StartCountdown().
+    </p>
+
+	
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/highlight.min.js"></script>
 
     <script src="https://unpkg.com/highlightjs-luau/dist/luau.min.js"></script>
